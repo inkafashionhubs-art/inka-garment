@@ -1,0 +1,24 @@
+{
+  "overview": "A bold ecommerce store for selling T-shirts and apparel. Features a homepage product grid, collections pages, shopping cart, Stripe and crypto checkout, a public FAQ page, and a full admin portal for managing products, collections, FAQs, and site content.",
+  "features": [
+    "Product grid on homepage with carousel per product",
+    "Collections page with Tees, Hoodies, Hats, Men, Women",
+    "Shopping cart with session persistence",
+    "Stripe and crypto checkout (Bitcoin, Zcash, Monero, USDC, USDT, ICP)",
+    "Public FAQ page",
+    "Admin portal: manage products, collections, FAQs, site text, and payment settings",
+    "Auto admin grant on first login",
+    "CAD pricing throughout"
+  ],
+  "category": "ecommerce",
+  "tags": [
+    "ecommerce",
+    "apparel",
+    "tshirts",
+    "collections",
+    "shopping-cart",
+    "stripe",
+    "crypto-payments"
+  ],
+  "last_updated": "2026-04-23T01:31:41.987Z"
+}

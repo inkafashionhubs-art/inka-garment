@@ -1,0 +1,285 @@
+type http_request_result = 
+ record {
+   body: blob;
+   headers: vec http_header;
+   status: nat;
+ };
+type http_header = 
+ record {
+   name: text;
+   value: text;
+ };
+type _ImmutableObjectStorageRefillResult = 
+ record {
+   success: opt bool;
+   topped_up_amount: opt nat;
+ };
+type _ImmutableObjectStorageRefillInformation = record {
+                                                  proposed_top_up_amount:
+                                                   opt nat;};
+type _ImmutableObjectStorageCreateCertificateResult = 
+ record {
+   blob_hash: text;
+   method: text;
+ };
+type UserRole = 
+ variant {
+   admin;
+   guest;
+   user;
+ };
+type UpdateSiteContentInput = 
+ record {
+   ctaButton: opt text;
+   ctaCopy: opt text;
+   ctaHeading: opt text;
+   ctaLabel: opt text;
+   faqPageHeading: opt text;
+   faqPageLabel: opt text;
+   faqPageSubheading: opt text;
+   footerBrand: opt text;
+   footerCopyright: opt text;
+   footerTagline: opt text;
+   gridCardHint: opt text;
+   gridHeading: opt text;
+   gridSectionLabel: opt text;
+   heroBadge: opt text;
+   heroTagline: opt text;
+   heroTitle: opt text;
+   navAdmin: opt text;
+   navFaq: opt text;
+   navHome: opt text;
+   navShipping: opt text;
+   navShopAll: opt text;
+   productBackButton: opt text;
+   productBadge: opt text;
+   productColorsCopy: opt text;
+   productColorsHeading: opt text;
+   shippingPageHeading: opt text;
+   shippingPageSubheading: opt text;
+   shopAllPageHeading: opt text;
+   shopAllPageSubheading: opt text;
+   tagline: opt text;
+   title: opt text;
+ };
+type UpdateShippingInput = record {content: opt text;};
+type TransformationOutput = 
+ record {
+   body: blob;
+   headers: vec http_header;
+   status: nat;
+ };
+type TransformationInput = 
+ record {
+   context: blob;
+   response: http_request_result;
+ };
+type Timestamp = int;
+type StripeSessionStatus = 
+ variant {
+   completed: record {
+                response: text;
+                userPrincipal: opt text;
+              };
+   failed: record {error: text;};
+ };
+type SiteContent = 
+ record {
+   ctaButton: text;
+   ctaCopy: text;
+   ctaHeading: text;
+   ctaLabel: text;
+   faqPageHeading: text;
+   faqPageLabel: text;
+   faqPageSubheading: text;
+   footerBrand: text;
+   footerCopyright: text;
+   footerTagline: text;
+   gridCardHint: text;
+   gridHeading: text;
+   gridSectionLabel: text;
+   heroBadge: text;
+   heroTagline: text;
+   heroTitle: text;
+   navAdmin: text;
+   navFaq: text;
+   navHome: text;
+   navShipping: text;
+   navShopAll: text;
+   productBackButton: text;
+   productBadge: text;
+   productColorsCopy: text;
+   productColorsHeading: text;
+   shippingPageHeading: text;
+   shippingPageSubheading: text;
+   shopAllPageHeading: text;
+   shopAllPageSubheading: text;
+   tagline: text;
+   title: text;
+ };
+type ShippingContent = record {content: text;};
+type ProductInput = 
+ record {
+   collectionId: opt CollectionId;
+   description: text;
+   enabledColors: vec text;
+   enabledSizes: vec text;
+   image: ExternalBlob;
+   name: text;
+   price: float64;
+ };
+type ProductId = nat;
+type Product = 
+ record {
+   collectionId: opt CollectionId;
+   createdAt: Timestamp;
+   description: text;
+   enabledColors: vec text;
+   enabledSizes: vec text;
+   id: ProductId;
+   image: ExternalBlob;
+   name: text;
+   price: float64;
+   updatedAt: Timestamp;
+ };
+type OrderItem = 
+ record {
+   priceCAD: float64;
+   productId: text;
+   productName: text;
+   quantity: nat;
+   variantColor: text;
+   variantSize: text;
+ };
+type Order = 
+ record {
+   confirmationEmailSent: bool;
+   createdAt: int;
+   customerAddress: text;
+   customerEmail: text;
+   customerName: text;
+   id: text;
+   items: vec OrderItem;
+   orderNumber: text;
+   paymentMethod: text;
+   paymentStatus: text;
+   status: text;
+   totalCAD: float64;
+   trackingEmailSent: bool;
+   trackingUrl: opt text;
+   updatedAt: int;
+ };
+type FaqInput = 
+ record {
+   answer: text;
+   question: text;
+ };
+type FaqId = nat;
+type Faq = 
+ record {
+   answer: text;
+   createdAt: Timestamp;
+   id: FaqId;
+   order: nat;
+   question: text;
+   updatedAt: Timestamp;
+ };
+type ExternalBlob = blob;
+type CryptoConfig = 
+ record {
+   bitcoin: opt text;
+   icp: opt text;
+   monero: opt text;
+   usdc_eth: opt text;
+   usdt_tron: opt text;
+   zcash: opt text;
+ };
+type CreateOrderInput = 
+ record {
+   customerAddress: text;
+   customerEmail: text;
+   customerName: text;
+   items: vec OrderItem;
+   paymentMethod: text;
+   paymentStatus: text;
+   totalCAD: float64;
+ };
+type CollectionUpdate = 
+ record {
+   description: text;
+   image: ExternalBlob;
+   name: text;
+ };
+type CollectionInput = 
+ record {
+   description: text;
+   image: ExternalBlob;
+   name: text;
+ };
+type CollectionId = nat;
+type Collection = 
+ record {
+   createdAt: Timestamp;
+   description: text;
+   id: CollectionId;
+   image: ExternalBlob;
+   name: text;
+   updatedAt: Timestamp;
+ };
+service : {
+  _immutableObjectStorageBlobsAreLive: (hashes: vec blob) -> (vec bool) query;
+  _immutableObjectStorageBlobsToDelete: () -> (vec blob) query;
+  _immutableObjectStorageConfirmBlobDeletion: (blobs: vec blob) -> ();
+  _immutableObjectStorageCreateCertificate: (blobHash: text) ->
+   (_ImmutableObjectStorageCreateCertificateResult);
+  _immutableObjectStorageRefillCashier: (refillInformation:
+   opt _ImmutableObjectStorageRefillInformation) ->
+   (_ImmutableObjectStorageRefillResult);
+  _immutableObjectStorageUpdateGatewayPrincipals: () -> ();
+  _initializeAccessControl: () -> ();
+  addCollection: (input: CollectionInput) -> (CollectionId);
+  addFaq: (input: FaqInput) -> (FaqId);
+  addProduct: (input: ProductInput) -> (ProductId);
+  assignCallerUserRole: (user: principal, role: UserRole) -> ();
+  claimAdminIfNone: () -> (bool);
+  createCheckoutSession: (items:
+   vec
+    record {
+      description: text;
+      name: text;
+      priceCAD: float64;
+      productId: nat;
+      quantity: nat;
+    }) -> (text);
+  createOrder: (input: CreateOrderInput) -> (text);
+  deleteCollection: (id: CollectionId) -> (bool);
+  deleteFaq: (id: FaqId) -> (bool);
+  deleteProduct: (id: ProductId) -> (bool);
+  getAllOrders: () -> (vec Order);
+  getCallerUserRole: () -> (UserRole) query;
+  getCollection: (id: CollectionId) -> (opt Collection) query;
+  getCryptoConfiguration: () -> (CryptoConfig) query;
+  getOrder: (orderId: text) -> (opt Order);
+  getProduct: (id: ProductId) -> (opt Product) query;
+  getShipping: () -> (ShippingContent) query;
+  getSiteContent: () -> (SiteContent) query;
+  getStripeSessionStatus: (sessionId: text) -> (StripeSessionStatus);
+  isCallerAdmin: () -> (bool) query;
+  isCryptoConfigured: () -> (bool) query;
+  isStripeConfigured: () -> (bool) query;
+  listCollections: () -> (vec Collection) query;
+  listFaqs: () -> (vec Faq) query;
+  listProducts: () -> (vec Product) query;
+  reorderFaq: (id: FaqId, newOrder: nat) -> (bool);
+  sendCryptoOrderReceipt: (orderId: text) -> (bool);
+  setCryptoConfiguration: (config: CryptoConfig) -> ();
+  setStripeConfiguration: (secretKey: text) -> ();
+  setTrackingUrl: (orderId: text, url: text) -> (bool);
+  transform: (input: TransformationInput) -> (TransformationOutput) query;
+  updateCollection: (id: CollectionId, input: CollectionUpdate) -> (bool);
+  updateFaq: (id: FaqId, input: FaqInput) -> (bool);
+  updateOrderStatus: (orderId: text, newStatus: text) -> (bool);
+  updateProduct: (id: ProductId, input: ProductInput) -> (bool);
+  updateShipping: (input: UpdateShippingInput) -> ();
+  updateSiteContent: (input: UpdateSiteContentInput) -> ();
+}

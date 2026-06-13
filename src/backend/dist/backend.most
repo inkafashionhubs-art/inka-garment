@@ -1,0 +1,158 @@
+// Version: 1.0.0
+type CollectionId__634139010 = Nat;
+type Collection__211048818 =
+  {
+    createdAt : Timestamp__301639476;
+    description : Text;
+    id : CollectionId__634139010;
+    image : ExternalBlob__246066408;
+    name : Text;
+    updatedAt : Timestamp__301639476
+  };
+type Data__791452850<K, V> =
+  {var count : Nat__490723111; kvs : [var ?(K, V)]};
+type ExternalBlob__246066408 = Blob;
+type FaqId__519857278 = Nat;
+type Faq__88505111 =
+  {
+    answer : Text;
+    createdAt : Timestamp__301639476;
+    id : FaqId__519857278;
+    order : Nat;
+    question : Text;
+    updatedAt : Timestamp__301639476
+  };
+type Internal__8484328<K, V> =
+  {children : [var ?Node__46230540<K, V>]; data : Data__791452850<K, V>};
+type Leaf__809889148<K, V> = {data : Data__791452850<K, V>};
+type Map__158565046<K, V> = Map__297112838<K, V>;
+type Map__297112838<K, V> =
+  {var root : Node__46230540<K, V>; var size : Nat__490723111};
+type Map__605269027<K, V> = Map__158565046<K, V>;
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Node__46230540<K, V> =
+  {#internal : Internal__8484328<K, V>; #leaf : Leaf__809889148<K, V>};
+type OrderItem__241319351 =
+  {
+    priceCAD : Float;
+    productId : Text;
+    productName : Text;
+    quantity : Nat;
+    variantColor : Text;
+    variantSize : Text
+  };
+type Order__141779993 =
+  {
+    confirmationEmailSent : Bool;
+    createdAt : Int;
+    customerAddress : Text;
+    customerEmail : Text;
+    customerName : Text;
+    id : Text;
+    items : [OrderItem__241319351];
+    orderNumber : Text;
+    paymentMethod : Text;
+    paymentStatus : Text;
+    status : Text;
+    totalCAD : Float;
+    trackingEmailSent : Bool;
+    trackingUrl : ?Text;
+    updatedAt : Int
+  };
+type ProductId__160010635 = Nat;
+type Product__750902660 =
+  {
+    collectionId : ?CollectionId__634139010;
+    createdAt : Timestamp__301639476;
+    description : Text;
+    enabledColors : [Text];
+    enabledSizes : [Text];
+    id : ProductId__160010635;
+    image : ExternalBlob__246066408;
+    name : Text;
+    price : Float;
+    updatedAt : Timestamp__301639476
+  };
+type Timestamp__301639476 = Int;
+type UserRole__1054455867 = {#admin; #guest; #user};
+actor {
+  stable accessControlState :
+    {
+      var adminAssigned : Bool;
+      userRoles : Map__605269027<Principal, UserRole__1054455867>
+    };
+  stable collections :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Collection__211048818]];
+      var elementIndex : Nat__490723111
+    };
+  stable cryptoState :
+    {
+      var bitcoin : ?Text;
+      var icp : ?Text;
+      var monero : ?Text;
+      var usdc_eth : ?Text;
+      var usdt_tron : ?Text;
+      var zcash : ?Text
+    };
+  stable faqs :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Faq__88505111]];
+      var elementIndex : Nat__490723111
+    };
+  stable nextCollectionId : {var value : Nat};
+  stable nextFaqId : {var value : Nat};
+  stable nextOrderId : {var value : Nat};
+  stable nextProductId : {var value : Nat};
+  stable orders :
+    {
+      var root : Node__46230540<Text, Order__141779993>;
+      var size : Nat__490723111
+    };
+  stable products :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Product__750902660]];
+      var elementIndex : Nat__490723111
+    };
+  stable shippingState : {content : {var value : Text}};
+  stable siteState :
+    {
+      ctaButton : {var value : Text};
+      ctaCopy : {var value : Text};
+      ctaHeading : {var value : Text};
+      ctaLabel : {var value : Text};
+      faqPageHeading : {var value : Text};
+      faqPageLabel : {var value : Text};
+      faqPageSubheading : {var value : Text};
+      footerBrand : {var value : Text};
+      footerCopyright : {var value : Text};
+      footerTagline : {var value : Text};
+      gridCardHint : {var value : Text};
+      gridHeading : {var value : Text};
+      gridSectionLabel : {var value : Text};
+      heroBadge : {var value : Text};
+      heroTagline : {var value : Text};
+      heroTitle : {var value : Text};
+      navAdmin : {var value : Text};
+      navFaq : {var value : Text};
+      navHome : {var value : Text};
+      navShipping : {var value : Text};
+      navShopAll : {var value : Text};
+      productBackButton : {var value : Text};
+      productBadge : {var value : Text};
+      productColorsCopy : {var value : Text};
+      productColorsHeading : {var value : Text};
+      shippingPageHeading : {var value : Text};
+      shippingPageSubheading : {var value : Text};
+      shopAllPageHeading : {var value : Text};
+      shopAllPageSubheading : {var value : Text};
+      tagline : {var value : Text};
+      title : {var value : Text}
+    };
+  stable stripeEnabled : {var value : Bool};
+  stable stripeSecretKey : {var value : Text}
+};
